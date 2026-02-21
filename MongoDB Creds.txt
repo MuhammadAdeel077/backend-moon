@@ -1,0 +1,9 @@
+PassWord:  LosAngles044@
+username: mongDB_USER099
+
+mongodb+srv://mongDB_USER099:LosAngles044@@cluster0.xsugluh.mongodb.net/  # Compass String
+
+mongodb+srv://mongDB_USER099:LosAngles044@@cluster0.xsugluh.mongodb.net/?appName=Cluster0    #App
+
+
+
