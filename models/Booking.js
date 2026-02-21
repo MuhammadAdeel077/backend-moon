@@ -48,10 +48,23 @@ const bookingSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['pending', 'confirmed', 'cancelled'],
+    enum: ['pending', 'approved', 'rejected', 'confirmed', 'cancelled'],
     default: 'pending',
   },
+  approvalNote: {
+    type: String,
+    trim: true,
+    default: '',
+  },
+  isClosed: {
+    type: Boolean,
+    default: false,
+  },
   createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+  updatedAt: {
     type: Date,
     default: Date.now,
   },
