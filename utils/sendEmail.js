@@ -1,14 +1,33 @@
 const nodemailer = require('nodemailer');
 
 const createTransporter = () => {
+  // For Gmail on Railway/cloud platforms, use port 465 with SSL
+  const port = parseInt(process.env.EMAIL_PORT) || 465;
+  const isSecure = port === 465; // Use SSL for port 465, TLS for 587
+
   return nodemailer.createTransport({
-    host: process.env.EMAIL_HOST,
-    port: process.env.EMAIL_PORT,
-    secure: false,
+    host: process.env.EMAIL_HOST || 'smtp.gmail.com',
+    port: port,
+    secure: isSecure, // true for 465, false for 587
     auth: {
       user: process.env.EMAIL_USER,
       pass: process.env.EMAIL_PASS,
     },
+    // Additional settings for cloud platforms like Railway
+    connectionTimeout: 10000, // 10 seconds
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+    pool: true, // Use connection pooling
+    maxConnections: 5,
+    maxMessages: 100,
+    // TLS options for better compatibility
+    tls: {
+      rejectUnauthorized: true,
+      minVersion: 'TLSv1.2',
+    },
+    // Retry options
+    debug: process.env.NODE_ENV === 'development',
+    logger: process.env.NODE_ENV === 'development',
   });
 };
 
